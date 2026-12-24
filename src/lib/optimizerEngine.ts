@@ -45,7 +45,8 @@ export function buildYearCalendar(
     } else if (holidayMatch) {
       holidayName = holidayMatch.name;
       if (holidayMatch.duration === 0.5) {
-        type = 'half-day';
+        // Hafta sonuna denk gelen yarım gün zaten tatildir, izin bütçesinden düşmez.
+        type = isWeekend ? 'weekend' : 'half-day';
       } else {
         type = 'holiday';
       }
