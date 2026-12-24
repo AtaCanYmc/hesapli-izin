@@ -6,14 +6,14 @@ This document outlines planned improvements and architectural milestones for Hes
 
 ### v1.0.0 (Current Stable Release)
 
-- [x] Official Turkish holiday calendar engine covering 2026 through 2050 with astronomical Hijri shifts.
+- [x] Official Turkish holiday calendar engine covering 2026 through 2050.
 - [x] Three discrete optimization strategies: Maximum ROI, Long Block Vacations, and Arefe Half-Day Focus.
-- [x] Sequential leave planner with locked calendar dates and real-time budget replenishment.
+- [x] Sequential leave planner with locked calendar dates and recalculated remaining budget.
 - [x] Dynamic block leave requirement enforcement under Turkish Labor Law Art. 56.
 - [x] Corporate Friday 2-day deduction penalty simulation.
-- [x] Multi-format export pipeline: iCalendar (`.ics`), HR leave petition PDF, UTF-8 BOM CSV, and Web Share.
+- [x] Multi-format export pipeline: iCalendar (`.ics`), printable HR leave request, UTF-8 BOM CSV, and Web Share.
 - [x] Client-side Progressive Web App (PWA) with Workbox offline service worker caching.
-- [x] Dual light and dark theme using Notion and Vercel minimalist design tokens.
+- [x] Light and dark themes.
 
 ### v1.1.0 (Calendar & Import Enhancements)
 

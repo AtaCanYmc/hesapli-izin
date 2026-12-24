@@ -3,6 +3,6 @@ contact_links:
   - name: Security Vulnerabilities
     url: https://github.com/AtaCanYmc/hesapli-izin/security/policy
     about: Please report security vulnerabilities privately according to our security policy.
-  - name: Community & Questions
-    url: https://github.com/AtaCanYmc/hesapli-izin/discussions
-    about: Ask questions and discuss leave planning optimization ideas.
+  - name: Live Application
+    url: https://atacanymc.com.tr/hesapli-izin/
+    about: Check whether the problem still occurs on the deployed version.

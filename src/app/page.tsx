@@ -7,13 +7,13 @@ import SummaryStats from '../components/SummaryStats';
 import OpportunityCard from '../components/OpportunityCard';
 import CalendarView from '../components/CalendarView';
 import AnnualPlanCart from '../components/AnnualPlanCart';
+import YearMap from '../components/YearMap';
+import { HowItWorks, SiteFooter } from '../components/SiteInfo';
+import { REPO_URL } from '../lib/site';
 import { calculateLeaveOpportunities } from '../lib/optimizerEngine';
 import { useLeaveStore } from '../store/useLeaveStore';
 import { downloadCsvExport } from '../lib/exportUtils';
 import {
-  Sparkles,
-  ShieldCheck,
-  Heart,
   Bookmark,
   ListFilter,
   FileSpreadsheet,
@@ -118,17 +118,29 @@ export default function Home() {
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
         
         {/* Hero Section */}
-        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10 space-y-3">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs font-mono text-zinc-600 dark:text-zinc-400">
-            <Sparkles className="w-3.5 h-3.5 text-zinc-500" />
-            <span>Türkiye {selectedYear} Resmî Tatil Optimizasyonu</span>
+        <div className="mb-12 grid items-center gap-10 lg:mb-16 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-5">
+            <h1 className="font-display text-4xl font-bold leading-[1.1] tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-5xl">
+              Az izin harca, <span className="sm:block">çok tatil yap.</span>
+            </h1>
+            <p className="mt-5 max-w-prose text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+              Resmî tatilleri, bayramları ve arefeleri hafta sonlarıyla birleştirir, {selectedYear} için
+              hangi günlerde izin almanız gerektiğini gösterir.
+            </p>
+            <p className="mt-4 text-sm text-zinc-600 dark:text-zinc-400">
+              Ücretsiz ve{' '}
+              <a
+                href={REPO_URL}
+                className="font-medium text-zinc-900 underline underline-offset-4 dark:text-zinc-100"
+              >
+                açık kaynak
+              </a>
+              . Planınız bu cihazda kalır.
+            </p>
           </div>
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-zinc-900 dark:text-zinc-50 tracking-tight leading-tight">
-            Az İzin Harca, <span className="underline decoration-zinc-400 dark:decoration-zinc-600 underline-offset-4">Çok Tatil Yap</span>
-          </h1>
-          <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto leading-relaxed">
-            Hafta sonları, dinî bayramlar ve Arefe yarım günlerini birleştirin. Seçtiğiniz her izin paketi için kalan bütçenizle otomatik <strong>blok tatiller</strong> hesaplanır.
-          </p>
+          <div className="min-w-0 lg:col-span-7">
+            <YearMap year={selectedYear} opportunity={currentSelectedOpportunity} />
+          </div>
         </div>
 
         {/* Interactive Controls & Settings */}
@@ -138,7 +150,7 @@ export default function Home() {
         <AnnualPlanCart />
 
         {/* Summary Metric Cards */}
-        <SummaryStats opportunities={opportunities} leaveBudget={leaveBudget} />
+        <SummaryStats opportunities={opportunities} />
 
         {/* Main Content Grid: Opportunities List & Interactive Calendar */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
@@ -174,6 +186,8 @@ export default function Home() {
                         : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100'
                     }`}
                     title="Detaylı Görünüm"
+                    aria-label="Detaylı görünüm"
+                    aria-pressed={!isCompactView}
                   >
                     <LayoutList className="w-3.5 h-3.5" />
                     <span className="hidden sm:inline text-[11px]">Detaylı</span>
@@ -186,6 +200,8 @@ export default function Home() {
                         : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100'
                     }`}
                     title="Kompakt Görünüm"
+                    aria-label="Kompakt görünüm"
+                    aria-pressed={isCompactView}
                   >
                     <Rows3 className="w-3.5 h-3.5" />
                     <span className="hidden sm:inline text-[11px]">Kompakt</span>
@@ -245,6 +261,7 @@ export default function Home() {
                     <div className="flex items-center space-x-1">
                       {/* Prev Page Button */}
                       <button
+                        aria-label="Önceki sayfa"
                         onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                         disabled={currentPage === 1}
                         className="px-2.5 py-1.5 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700 disabled:opacity-40 disabled:cursor-not-allowed border border-zinc-200 dark:border-zinc-700/60 transition-colors text-xs font-medium flex items-center gap-1"
@@ -259,6 +276,8 @@ export default function Home() {
                           <button
                             key={pageNum}
                             onClick={() => setCurrentPage(pageNum)}
+                            aria-label={`${pageNum}. sayfa`}
+                            aria-current={currentPage === pageNum ? 'page' : undefined}
                             className={`w-7 h-7 rounded-md text-xs font-mono font-medium transition-colors ${
                               currentPage === pageNum
                                 ? 'bg-zinc-900 dark:bg-zinc-100 text-zinc-100 dark:text-zinc-900 font-bold'
@@ -272,6 +291,7 @@ export default function Home() {
 
                       {/* Next Page Button */}
                       <button
+                        aria-label="Sonraki sayfa"
                         onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
                         disabled={currentPage === totalPages}
                         className="px-2.5 py-1.5 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700 disabled:opacity-40 disabled:cursor-not-allowed border border-zinc-200 dark:border-zinc-700/60 transition-colors text-xs font-medium flex items-center gap-1"
@@ -290,6 +310,7 @@ export default function Home() {
           <div className="lg:col-span-5">
             <div className="sticky top-20">
               <CalendarView
+                key={currentSelectedOpportunity?.id ?? selectedYear}
                 year={selectedYear}
                 selectedOpportunity={currentSelectedOpportunity}
               />
@@ -298,22 +319,11 @@ export default function Home() {
 
         </div>
 
+        <HowItWorks />
+
       </main>
 
-      {/* Footer */}
-      <footer className="border-t border-zinc-200 dark:border-zinc-800/80 bg-white dark:bg-zinc-950 py-6 text-center text-xs text-zinc-500 transition-colors">
-        <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <div className="flex items-center gap-2 text-zinc-500 dark:text-zinc-400">
-            <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-            <span>%100 İstemci Tarafı & Gizlilik Odaklı — Verileriniz Sunucuya Gönderilmez.</span>
-          </div>
-
-          <div className="flex items-center gap-1 text-zinc-500 dark:text-zinc-400">
-            <span>Hesaplı İzin PWA © {selectedYear}</span>
-            <Heart className="w-3 h-3 text-rose-500 fill-current ml-1" />
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

@@ -1,9 +1,10 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Calendar, Download, Wifi, WifiOff, RefreshCw, Sun, Moon, CalendarDays, Share2, Check } from 'lucide-react';
+import { Download, Wifi, WifiOff, RefreshCw, Sun, Moon, CalendarDays, Share2, Check } from 'lucide-react';
 import { useLeaveStore } from '../store/useLeaveStore';
 import { SUPPORTED_YEARS } from '../lib/turkeyHolidays';
+import logo from '../app/icon1.png';
 
 export default function Header() {
   const { selectedYear, setSelectedYear, resetAll, theme, toggleTheme } = useLeaveStore();
@@ -56,7 +57,7 @@ export default function Header() {
 
   const handleShareApp = async () => {
     const shareData = {
-      title: 'Hesaplı İzin PWA — Türkiye Yıllık İzin Optimizasyonu',
+      title: 'Hesaplı İzin',
       text: 'Resmî tatiller ve hafta sonlarını birleştirerek maksimum tatil yapın!',
       url: window.location.href,
     };
@@ -82,13 +83,11 @@ export default function Header() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
         {/* Logo & Title */}
         <div className="flex items-center space-x-3 shrink-0">
-          <div className="w-8 h-8 rounded-md bg-zinc-900 dark:bg-zinc-100 text-zinc-100 dark:text-zinc-900 flex items-center justify-center font-bold shadow-sm shrink-0">
-            <Calendar className="w-4 h-4" />
-          </div>
+          <img src={logo.src} alt="" width={32} height={32} className="h-8 w-8 shrink-0 rounded-md" />
           <div className="flex items-center space-x-2">
-            <h1 className="font-bold text-sm sm:text-base text-zinc-900 dark:text-zinc-100 tracking-tight">
-              Hesaplı<span className="text-zinc-500 dark:text-zinc-400 font-normal">İzin</span>
-            </h1>
+            <p className="font-bold text-sm sm:text-base text-zinc-900 dark:text-zinc-100 tracking-tight">
+              Hesaplı <span className="text-zinc-500 dark:text-zinc-400 font-normal">İzin</span>
+            </p>
             <span className="px-2 py-0.5 text-[10px] font-mono font-medium bg-zinc-100 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-800 rounded-md hidden xs:inline-block">
               2026–2050
             </span>
@@ -102,6 +101,7 @@ export default function Header() {
             onClick={handleShareApp}
             className="px-2.5 py-1.5 rounded-md bg-zinc-100 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 transition-colors flex items-center gap-1.5 text-xs font-medium"
             title="Uygulamayı Paylaş"
+            aria-label="Uygulamayı paylaş"
           >
             {copiedAppShare ? <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" /> : <Share2 className="w-3.5 h-3.5 text-zinc-500" />}
             <span className="hidden sm:inline">Paylaş</span>
@@ -111,9 +111,10 @@ export default function Header() {
           <div className="flex items-center space-x-1.5 bg-zinc-100 dark:bg-zinc-900 px-2.5 py-1 rounded-md border border-zinc-200 dark:border-zinc-800">
             <CalendarDays className="w-3.5 h-3.5 text-zinc-500 shrink-0" />
             <select
+              aria-label="Yıl"
               value={selectedYear}
               onChange={(e) => setSelectedYear(parseInt(e.target.value, 10))}
-              className="bg-transparent text-xs font-medium text-zinc-900 dark:text-zinc-100 cursor-pointer focus:outline-none pr-1"
+              className="bg-transparent text-xs font-medium text-zinc-900 dark:text-zinc-100 cursor-pointer pr-1"
             >
               {SUPPORTED_YEARS.map((year) => (
                 <option key={year} value={year} className="bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100">

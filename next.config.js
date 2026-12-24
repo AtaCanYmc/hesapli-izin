@@ -27,6 +27,7 @@ const withPWA = require('@ducanh2912/next-pwa').default({
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: 'export',
+  env: { NEXT_PUBLIC_BASE_PATH: basePath },
   trailingSlash: true,
   basePath: basePath || undefined,
   assetPrefix: assetPrefix,

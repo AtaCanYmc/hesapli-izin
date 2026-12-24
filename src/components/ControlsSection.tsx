@@ -83,6 +83,7 @@ export default function ControlsSection() {
           <div className="space-y-2">
             <input
               type="range"
+              aria-label="Yıllık izin bütçesi (gün)"
               min="1"
               max="25"
               step="0.5"
@@ -107,6 +108,7 @@ export default function ControlsSection() {
               {PRESET_BUDGETS.map((budget) => (
                 <button
                   key={budget}
+                  aria-pressed={leaveBudget === budget}
                   onClick={() => setLeaveBudget(budget)}
                   className={`px-2.5 py-1 rounded-md text-xs font-mono transition-colors ${
                     leaveBudget === budget
@@ -140,6 +142,7 @@ export default function ControlsSection() {
               return (
                 <button
                   key={algo.id}
+                  aria-pressed={isSelected}
                   onClick={() => setAlgorithmMode(algo.id)}
                   className={`p-3 rounded-md text-left transition-colors flex flex-col justify-between border ${
                     isSelected
@@ -164,7 +167,7 @@ export default function ControlsSection() {
                     </div>
 
                     <h3 className="font-semibold text-xs text-zinc-900 dark:text-zinc-100 mb-1">{algo.name}</h3>
-                    <p className="text-[11px] text-zinc-500 dark:text-zinc-400 leading-relaxed line-clamp-2">
+                    <p className="text-[11px] text-zinc-500 dark:text-zinc-400 leading-relaxed">
                       {algo.shortDesc}
                     </p>
                   </div>
@@ -197,10 +200,11 @@ export default function ControlsSection() {
             <input
               type="checkbox"
               checked={includeFridayPenalty}
+              aria-label="Cuma iznini 2 gün say"
               onChange={toggleFridayPenalty}
               className="sr-only peer"
             />
-            <div className="w-9 h-5 bg-zinc-300 dark:bg-zinc-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-zinc-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-zinc-900 dark:peer-checked:bg-zinc-100"></div>
+            <div className="w-9 h-5 bg-zinc-300 dark:bg-zinc-700 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-zinc-900 dark:peer-focus-visible:outline-zinc-100 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-zinc-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-zinc-900 dark:peer-checked:bg-zinc-100"></div>
           </label>
         </div>
 
@@ -223,10 +227,11 @@ export default function ControlsSection() {
               <input
                 type="checkbox"
                 checked={minBlockEnabled}
+                aria-label="Minimum blok izin şartı"
                 onChange={toggleMinBlockEnabled}
                 className="sr-only peer"
               />
-              <div className="w-9 h-5 bg-zinc-300 dark:bg-zinc-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-zinc-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-zinc-900 dark:peer-checked:bg-zinc-100"></div>
+              <div className="w-9 h-5 bg-zinc-300 dark:bg-zinc-700 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-zinc-900 dark:peer-focus-visible:outline-zinc-100 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-zinc-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-zinc-900 dark:peer-checked:bg-zinc-100"></div>
             </label>
           </div>
 
@@ -237,6 +242,7 @@ export default function ControlsSection() {
                 {MIN_BLOCK_OPTIONS.map((days) => (
                   <button
                     key={days}
+                    aria-pressed={minBlockDays === days}
                     onClick={() => setMinBlockDays(days)}
                     className={`px-2 py-0.5 text-[11px] font-mono font-medium rounded transition-colors ${
                       minBlockDays === days

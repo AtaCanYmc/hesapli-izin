@@ -17,6 +17,7 @@ module.exports = {
           'Roboto',
           'sans-serif',
         ],
+        display: ['var(--font-display)', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
         mono: ['SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
       },
       animation: {
