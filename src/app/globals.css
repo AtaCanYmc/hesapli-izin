@@ -16,6 +16,19 @@
   }
 }
 
+@layer base {
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-zinc-900 dark:outline-zinc-100;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 /* Notion / Vercel Minimalist Scrollbar */
 ::-webkit-scrollbar {
   width: 5px;

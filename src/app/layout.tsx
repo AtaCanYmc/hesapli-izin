@@ -1,32 +1,68 @@
 import type { Metadata, Viewport } from 'next';
+import { Montserrat } from 'next/font/google';
+import { REPO_URL, SITE_URL } from '../lib/site';
 import './globals.css';
 
+const TITLE = 'Hesaplı İzin | Yıllık izin planlayıcı';
+const DESCRIPTION =
+  'Resmî tatilleri, bayramları ve hafta sonlarını birleştirerek hangi günlerde yıllık izin almanız gerektiğini hesaplar. Ücretsiz, açık kaynak ve çevrimdışı çalışır.';
+
+// Matches the geometric lettering of the logo banner.
+const display = Montserrat({
+  subsets: ['latin', 'latin-ext'],
+  weight: ['700'],
+  variable: '--font-display',
+  display: 'swap',
+});
+
 export const metadata: Metadata = {
-  title: 'Hesaplı İzin | Türkiye Yıllık İzin Optimizasyon PWA',
-  description:
-    'Resmî tatiller ve hafta sonlarını yıllık izinlerinizle birleştirerek maksimum kesintisiz tatil günü elde etmenizi sağlayan offline-first PWA uygulaması.',
+  metadataBase: new URL(SITE_URL),
+  title: TITLE,
+  description: DESCRIPTION,
+  applicationName: 'Hesaplı İzin',
+  manifest: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/manifest.json`,
+  alternates: { canonical: SITE_URL },
+  openGraph: {
+    type: 'website',
+    locale: 'tr_TR',
+    siteName: 'Hesaplı İzin',
+    url: SITE_URL,
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [
+      {
+        url: `${SITE_URL}social-card.png`,
+        width: 1200,
+        height: 630,
+        alt: 'Hesaplı İzin yıl haritası ve örnek izin planı',
+      },
+    ],
+  },
+  twitter: { card: 'summary_large_image' },
   appleWebApp: {
     title: 'Hesaplı İzin',
     capable: true,
     statusBarStyle: 'black-translucent',
   },
-  keywords: [
-    'yıllık izin optimizasyonu',
-    'resmi tatiller 2026',
-    'resmi tatiller 2027',
-    'tatil hesaplama',
-    'köprü gün izin',
-    'arefe izin hesaplama',
-    'PWA tatil uygulaması',
-  ],
 };
 
 export const viewport: Viewport = {
   themeColor: '#09090b',
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
+};
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Hesaplı İzin',
+  url: SITE_URL,
+  description: DESCRIPTION,
+  inLanguage: 'tr',
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Any',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'TRY' },
+  license: `${REPO_URL}/blob/main/LICENSE`,
 };
 
 export default function RootLayout({
@@ -35,13 +71,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="tr" className="dark">
-      <head>
-        <meta name="apple-mobile-web-app-title" content="Hesaplı İzin" />
-        <meta name="apple-mobile-web-app-capable" content="yes" />
-        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-      </head>
+    <html lang="tr" className={`dark ${display.variable}`}>
       <body className="bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 antialiased font-sans">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
         {children}
       </body>
     </html>

@@ -69,6 +69,7 @@ export default function CustomHolidayModal({ isOpen, onClose }: CustomHolidayMod
 
           <button
             onClick={onClose}
+            aria-label="Pencereyi kapat"
             className="p-1 rounded-md text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors shrink-0"
           >
             <X className="w-4 h-4" />

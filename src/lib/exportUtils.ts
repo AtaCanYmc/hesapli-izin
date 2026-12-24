@@ -1,6 +1,7 @@
 import { format, parseISO } from 'date-fns';
 import { tr } from 'date-fns/locale';
 import { LeaveOpportunity } from '../types/holiday';
+import { SITE_URL } from './site';
 
 /**
  * .ics (iCalendar) Formatında Takvim Dosyası Üretir ve İndirir
@@ -206,7 +207,7 @@ export function formatShareText(opportunity: LeaveOpportunity): string {
     .map((d) => format(parseISO(d), 'd MMMM (EEE)', { locale: tr }))
     .join(', ');
 
-  return `🎉 Yıllık İzin Planım:\n\n📅 Tatil Aralığı: ${formattedStart} - ${formattedEnd}\n🏖️ Toplam Kesintisiz Tatil: ${opportunity.totalOffDays} Gün\n⏱️ Harcanacak İzin: ${opportunity.leaveDaysRequired} Gün\n⚡ Verimlilik Skoru: ${opportunity.efficiencyScore}x\n\n📌 Alınacak İzin Tarihleri: ${formattedLeaveDates}\n\nHesaplı İzin PWA ile hesaplandı: https://hesapli-izin.app`;
+  return `🎉 Yıllık İzin Planım:\n\n📅 Tatil Aralığı: ${formattedStart} - ${formattedEnd}\n🏖️ Toplam Kesintisiz Tatil: ${opportunity.totalOffDays} Gün\n⏱️ Harcanacak İzin: ${opportunity.leaveDaysRequired} Gün\n⚡ Verimlilik Skoru: ${opportunity.efficiencyScore}x\n\n📌 Alınacak İzin Tarihleri: ${formattedLeaveDates}\n\nHesaplı İzin PWA ile hesaplandı: ${SITE_URL}`;
 }
 
 /**
