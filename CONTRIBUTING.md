@@ -41,10 +41,12 @@ git checkout -b feature/ramadan-dates-2030
 
 ### 4. Code Standards
 
+Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) before changing the engine, the store, or the deployment configuration.
+
 - TypeScript: Maintain strict typing. Avoid `any` assertions. Define domain models in `src/types/holiday.ts`.
 - Offline First: All computations must execute in the browser. Do not introduce remote server calls or telemetry.
 - Component Design: Place UI components in `src/components/`. Use Tailwind CSS utility classes with dark mode variants (`dark:`).
-- Turkish Holidays: Verify Islamic and national holiday dates against official Gazete sources before modifying `src/data/holidays.json` or `src/lib/turkeyHolidays.ts`.
+- Turkish Holidays: The engine reads dates from `src/lib/turkeyHolidays.ts`. Check them against the Resmî Gazete or the Diyanet calendar and link the source in the pull request.
 
 ### 5. Local Verification
 
@@ -72,7 +74,7 @@ Commits must follow the [Conventional Commits](https://www.conventionalcommits.o
 | `docs` | Documentation update | `docs(readme): add architecture flowchart` |
 | `refactor` | Code restructuring without behavior changes | `refactor(cart): simplify leave date deduplication` |
 | `test` | Adding or updating tests | `test(engine): add block leave regression checks` |
-| `chore` | Build, CI, or dependency updates | `chore(deps): update date-fns to 3.6.0` |
+| `chore` | Build, CI, or dependency updates | `chore(deps): update date-fns to 4.4.0` |
 
 ### 7. Pull Request Submission
 
