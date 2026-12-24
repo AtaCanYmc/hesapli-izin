@@ -23,7 +23,7 @@ flowchart LR
 
 `src/lib/optimizerEngine.ts` works in five steps:
 
-1. **Build the year.** `buildYearCalendar` labels each day as `work`, `weekend`, `holiday`, `half-day`, or `leave`. Holiday labels take precedence over weekend labels.
+1. **Build the year.** `buildYearCalendar` labels each day as `work`, `weekend`, `holiday`, `half-day`, or `leave`. Full-day holidays take precedence over weekends.
 2. **Expand windows.** For every holiday, the engine tries 0 to 8 days on each side. A window is therefore at most 17 calendar days.
 3. **Price each window.** A work day costs 1 and a half-day costs 0.5. With the Friday rule on, Friday costs double.
 4. **Reject windows.** A window is dropped when any of these is true:
