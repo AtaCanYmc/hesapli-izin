@@ -1,4 +1,4 @@
-import { format, parseISO } from 'date-fns';
+import { addDays, format, parseISO } from 'date-fns';
 import { tr } from 'date-fns/locale';
 import { LeaveOpportunity } from '../types/holiday';
 import { SITE_URL } from './site';
@@ -12,7 +12,8 @@ export function downloadIcsFile(opportunity: LeaveOpportunity) {
   };
 
   const dtStart = formatIcsDate(opportunity.startDate);
-  const dtEnd = formatIcsDate(opportunity.endDate);
+  // RFC 5545: tüm gün etkinliklerinde DTEND hariçtir, bu yüzden son tatil gününün ertesi yazılır.
+  const dtEnd = format(addDays(parseISO(opportunity.endDate), 1), 'yyyyMMdd');
 
   const formattedLeaveDates = opportunity.leaveDates
     .map((d) => format(parseISO(d), 'd MMMM yyyy (EEEE)', { locale: tr }))

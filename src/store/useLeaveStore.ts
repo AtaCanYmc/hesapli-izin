@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
+import { getDefaultYear } from '../lib/turkeyHolidays';
 import { Holiday, LeaveOpportunity, OptimizationMode } from '../types/holiday';
 
 interface LeaveStoreState {
@@ -109,7 +110,7 @@ export const useLeaveStore = create<LeaveStoreState>()(
       resetAll: () =>
         set({
           leaveBudget: 5,
-          selectedYear: 2026,
+          selectedYear: getDefaultYear(),
           algorithmMode: 'max-roi',
           includeFridayPenalty: false,
           minBlockEnabled: false,

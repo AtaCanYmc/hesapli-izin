@@ -13,6 +13,7 @@ import { REPO_URL } from '../lib/site';
 import { calculateLeaveOpportunities } from '../lib/optimizerEngine';
 import { useLeaveStore } from '../store/useLeaveStore';
 import { downloadCsvExport } from '../lib/exportUtils';
+import { getDefaultYear } from '../lib/turkeyHolidays';
 import {
   Bookmark,
   ListFilter,
@@ -40,6 +41,14 @@ export default function Home() {
     setSelectedOpportunityId,
     pinnedOpportunities,
   } = useLeaveStore();
+
+  // Statik HTML ile uyum için yıl, ilk çizimden sonra güncellenir. Geçmiş yıla ait sepet varsa korunur.
+  useEffect(() => {
+    const { selectedYear: storedYear, selectedPackages: storedPackages, setSelectedYear } =
+      useLeaveStore.getState();
+    const defaultYear = getDefaultYear();
+    if (storedYear < defaultYear && storedPackages.length === 0) setSelectedYear(defaultYear);
+  }, []);
 
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [isCompactView, setIsCompactView] = useState<boolean>(true);

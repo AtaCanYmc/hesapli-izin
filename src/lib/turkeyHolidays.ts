@@ -178,3 +178,8 @@ export function getHolidaysForYear(year: number, customHolidays: Holiday[] = [])
 }
 
 export const SUPPORTED_YEARS = Array.from({ length: 2050 - 2026 + 1 }, (_, i) => 2026 + i);
+
+/** İçinde bulunulan yılı desteklenen aralığa sınırlar. */
+export function getDefaultYear(): number {
+  return Math.max(2026, Math.min(2050, new Date().getFullYear()));
+}
