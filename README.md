@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="public/logo-banner.jpg" alt="Hesaplı İzin" width="640">
+  <img src="public/logo-banner.png" alt="Hesaplı İzin" width="640">
 </p>
 
 <p align="center">
