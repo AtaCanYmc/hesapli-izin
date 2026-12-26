@@ -247,3 +247,16 @@ export async function shareOpportunityNative(opportunity: LeaveOpportunity): Pro
     return false;
   }
 }
+
+/**
+ * Plandaki tüm paketleri WhatsApp üzerinden paylaşır
+ */
+export function sharePlanWhatsApp(packages: LeaveOpportunity[], year: number) {
+  const totalLeave = packages.reduce((sum, pkg) => sum + pkg.leaveDaysRequired, 0);
+  const totalOff = packages.reduce((sum, pkg) => sum + pkg.totalOffDays, 0);
+  const lines = packages.map(
+    (pkg) => `- ${pkg.title}: ${pkg.leaveDaysRequired} gün izin, ${pkg.totalOffDays} gün tatil`
+  );
+  const text = `${year} izin planım:\n\n${lines.join('\n')}\n\nToplam: ${totalLeave} gün izin, ${totalOff} gün tatil\n\n${SITE_URL}`;
+  window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
+}

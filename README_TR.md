@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="public/logo-banner.jpg" alt="Hesaplı İzin" width="640">
+  <img src="public/logo-banner.png" alt="Hesaplı İzin" width="640">
 </p>
 
 <p align="center">
@@ -10,6 +10,7 @@
   <a href="https://atacanymc.com.tr/hesapli-izin/"><strong>Uygulamayı aç</strong></a> ·
   <a href="README.md">English</a> ·
   <a href="docs/ARCHITECTURE.md">Mimari (İngilizce)</a> ·
+  <a href="docs/DESIGN.md">Tasarım (İngilizce)</a> ·
   <a href="ROADMAP.md">Yol haritası (İngilizce)</a>
 </p>
 
@@ -21,7 +22,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/screenshots/home-dark.png">
-  <img src=".github/screenshots/home-light.png" alt="2027 yıl haritası ve seçili plan: 6-14 Mart arasında 1,5 gün izinle 9 gün tatil">
+  <img src=".github/screenshots/home-light.png" alt="2027 yıl planı ve seçili tatil: 6-14 Mart arasında 1,5 gün izinle 9 gün tatil">
 </picture>
 
 ## İçindekiler
@@ -48,9 +49,9 @@
 | 6-14 Mart | 1,5 | 9 |
 | 23 Nisan - 2 Mayıs | 5 | 10 |
 
-Bir paketi sepete eklediğinizde tarihleri kilitlenir. Öneriler kalan izninize göre yeniden hesaplanır.
+Bir tatili planınıza eklediğinizde tarihleri kilitlenir. Öneriler kalan izninize göre yeniden hesaplanır.
 
-<img src=".github/screenshots/plan-cart.png" alt="6-14 Mart paketini içeren izin sepeti, kalan bütçe 3,5 gün">
+<img src=".github/screenshots/plan-cart.png" alt="6-14 Mart tatilini içeren plan paneli, kalan izin 3,5 gün" width="380">
 
 Hesaplamalar tarayıcıda yapılır, planlar `localStorage` içinde kalır. İlk ziyaretten sonra uygulama çevrimdışı çalışır ve PWA olarak yüklenebilir.
 
@@ -90,7 +91,7 @@ Tüm kurallar isteğe bağlıdır ve varsayılan olarak kapalıdır.
 | Kural | Ayar | Etkisi |
 | :--- | :--- | :--- |
 | Cuma 2 gün sayılır | `includeFridayPenalty` | Cumartesiyi de izinden düşen işyerleri için cuma izninin maliyetini ikiye katlar. |
-| Minimum blok | `minBlockEnabled` | Sepette uygun bir blok olana kadar yalnızca en az `minBlockDays` günlük tatilleri gösterir. |
+| Minimum blok | `minBlockEnabled` | Planda uygun bir blok olana kadar yalnızca en az `minBlockDays` günlük tatilleri gösterir. |
 | Özel tatiller | `customHolidays` | Şirket tatillerini veya idari izinleri tam ya da yarım gün olarak ekler. |
 
 ## Dışa Aktarma
@@ -100,18 +101,18 @@ Tüm kurallar isteğe bağlıdır ve varsayılan olarak kapalıdır.
 | iCalendar (`.ics`) | Tek paket | Tüm gün süren etkinlik olarak eklenir. |
 | İzin dilekçesi | Tek paket | PDF olarak kaydedilebilen yazdırma sayfası açar. |
 | CSV | Listelenen tüm paketler | Excel'de Türkçe karakterler için BOM'lu UTF-8 ve noktalı virgül kullanır. |
-| Paylaşım | Tek paket veya sepet | WhatsApp ikisinde de çalışır. Sistem paylaşım menüsü tek paket içindir. |
+| Paylaşım | Tek paket veya planın tamamı | WhatsApp ikisinde de çalışır. Sistem paylaşım menüsü tek paket içindir. |
 
 ## Proje Yapısı
 
 ```text
 hesapli-izin/
 ├── .github/        # CI, Pages dağıtımı, issue formları, ekran görüntüleri
-├── docs/           # Mimari notları
+├── docs/           # Mimari ve tasarım notları
 ├── public/         # PWA manifesti, ikonlar, sosyal medya görseli
 ├── src/
 │   ├── app/        # Yerleşim, sayfa, genel stiller
-│   ├── components/ # Yıl haritası, takvim, ayarlar, sepet
+│   ├── components/ # Sonuç, yıl planı, seçenekler, ayar paneli
 │   ├── data/       # Tatil verisi kopyası, motor tarafından okunmaz
 │   ├── lib/        # Hesaplama motoru, tatil tablosu, dışa aktarma
 │   ├── store/      # Kalıcı Zustand deposu

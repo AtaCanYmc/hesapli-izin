@@ -19,7 +19,7 @@ const RULES = [
   {
     term: 'Kalan bütçe',
     detail:
-      'Sepete eklediğiniz paketin günleri kilitlenir. Öneriler, kalan izninize göre yeniden hesaplanır.',
+      'Plana eklediğiniz tatilin günleri kilitlenir. Öneriler, kalan izninize göre yeniden hesaplanır.',
   },
 ];
 
@@ -42,7 +42,7 @@ const QUESTIONS = [
   {
     question: 'Cumartesi çalışıyorum, kullanabilir miyim?',
     answer:
-      'Hesaplama cumartesi ve pazarı tatil kabul eder. Altı günlük çalışma haftası henüz desteklenmiyor. Şirketiniz cuma iznini iki gün sayıyorsa “Cuma İzni 2 Gün Sayılsın” kuralını açabilirsiniz.',
+      'Hesaplama cumartesi ve pazarı tatil kabul eder. Altı günlük çalışma haftası henüz desteklenmiyor. Şirketiniz cuma iznini iki gün sayıyorsa “Cuma izni 2 gün sayılır” kuralını açabilirsiniz.',
   },
 ];
 
@@ -56,16 +56,16 @@ const FOOTER_LINKS = [
 
 export function HowItWorks() {
   return (
-    <div className="mt-16 grid gap-14 border-t border-zinc-200 pt-12 dark:border-zinc-800 sm:mt-24 sm:pt-16 lg:grid-cols-12 lg:gap-8">
+    <div className="mt-16 grid gap-14 border-t border-line pt-12 sm:mt-24 sm:pt-16 lg:grid-cols-12 lg:gap-8">
       <section aria-labelledby="hesap" className="lg:col-span-5">
-        <h2 id="hesap" className="font-display text-2xl font-bold text-zinc-900 dark:text-zinc-50">
+        <h2 id="hesap" className="type-wide text-2xl font-bold">
           Hesap nasıl yapılıyor?
         </h2>
         <dl className="mt-6 space-y-5">
           {RULES.map((rule) => (
             <div key={rule.term}>
-              <dt className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">{rule.term}</dt>
-              <dd className="mt-1 max-w-prose text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+              <dt className="font-semibold">{rule.term}</dt>
+              <dd className="mt-1 max-w-prose leading-relaxed text-muted">
                 {rule.detail}
               </dd>
             </div>
@@ -74,22 +74,22 @@ export function HowItWorks() {
       </section>
 
       <section aria-labelledby="sorular" className="lg:col-span-6 lg:col-start-7">
-        <h2 id="sorular" className="font-display text-2xl font-bold text-zinc-900 dark:text-zinc-50">
+        <h2 id="sorular" className="type-wide text-2xl font-bold">
           İzin almadan önce
         </h2>
-        <div className="mt-4 divide-y divide-zinc-200 dark:divide-zinc-800">
+        <div className="mt-4 divide-y divide-line">
           {QUESTIONS.map((item) => (
             <details key={item.question} className="group">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-sm font-semibold text-zinc-900 dark:text-zinc-100 [&::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold [&::-webkit-details-marker]:hidden">
                 {item.question}
                 <span
                   aria-hidden="true"
-                  className="text-lg font-normal leading-none text-zinc-500 group-open:rotate-45 motion-safe:transition-transform"
+                  className="text-lg font-normal leading-none text-muted group-open:rotate-45 motion-safe:transition-transform"
                 >
                   +
                 </span>
               </summary>
-              <p className="max-w-prose pb-5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+              <p className="max-w-prose pb-5 leading-relaxed text-muted">
                 {item.answer}
               </p>
             </details>
@@ -102,8 +102,8 @@ export function HowItWorks() {
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950">
-      <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-8 text-sm text-zinc-600 dark:text-zinc-400 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
+    <footer className="border-t border-line">
+      <div className="mx-auto flex max-w-[84rem] flex-col gap-4 px-4 py-8 text-sm text-muted sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
         <p>Hesaplı İzin bir planlama aracıdır, hukuki danışmanlık değildir.</p>
         <nav aria-label="Proje bağlantıları">
           <ul className="flex flex-wrap gap-x-5">
@@ -111,7 +111,7 @@ export function SiteFooter() {
               <li key={link.label}>
                 <a
                   href={link.href}
-                  className="inline-block py-2 underline-offset-4 hover:text-zinc-900 hover:underline dark:hover:text-zinc-100"
+                  className="inline-block py-2 underline-offset-4 hover:text-ink hover:underline"
                 >
                   {link.label}
                 </a>
