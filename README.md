@@ -10,6 +10,7 @@
   <a href="https://atacanymc.com.tr/hesapli-izin/"><strong>Open the app</strong></a> ·
   <a href="README_TR.md">Türkçe</a> ·
   <a href="docs/ARCHITECTURE.md">Architecture</a> ·
+  <a href="docs/DESIGN.md">Design</a> ·
   <a href="ROADMAP.md">Roadmap</a>
 </p>
 
@@ -21,7 +22,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/screenshots/home-dark.png">
-  <img src=".github/screenshots/home-light.png" alt="Year map for 2027 with a selected plan: 1.5 leave days for 9 days off, 6 to 14 March">
+  <img src=".github/screenshots/home-light.png" alt="Year planner for 2027 with a selected break: 1.5 leave days for 9 days off, 6 to 14 March">
 </picture>
 
 ## Contents
@@ -48,9 +49,9 @@ Sample results for 2027 with a 5-day budget:
 | 6 to 14 March | 1.5 | 9 |
 | 23 April to 2 May | 5 | 10 |
 
-Add a package to the cart to lock its dates. The app then recalculates suggestions for the leave you have left.
+Add a break to your plan to lock its dates. The app then recalculates suggestions for the leave you have left.
 
-<img src=".github/screenshots/plan-cart.png" alt="Leave cart holding the 6 to 14 March package with 3.5 leave days remaining">
+<img src=".github/screenshots/plan-cart.png" alt="Plan panel holding the 6 to 14 March break with 3.5 leave days remaining" width="380">
 
 Calculations run in the browser, and plans stay in `localStorage`. After the first visit the app works offline and can be installed as a PWA.
 
@@ -90,7 +91,7 @@ All rules are optional and off by default.
 | Rule | Setting | Effect |
 | :--- | :--- | :--- |
 | Friday counts as 2 days | `includeFridayPenalty` | Doubles the cost of Friday leave, for employers that also deduct Saturday. |
-| Minimum block | `minBlockEnabled` | Shows only breaks of at least `minBlockDays` until the cart contains one. |
+| Minimum block | `minBlockEnabled` | Shows only breaks of at least `minBlockDays` until the plan contains one. |
 | Custom holidays | `customHolidays` | Adds company or administrative days off, as full or half days. |
 
 ## Exports
@@ -100,18 +101,18 @@ All rules are optional and off by default.
 | iCalendar (`.ics`) | One package | Imports as an all-day event. |
 | Leave request | One package | Opens a printable page that can be saved as PDF. |
 | CSV | All listed packages | UTF-8 with BOM and semicolons, for Turkish text in Excel. |
-| Share | One package or the cart | WhatsApp for both. The system share sheet covers single packages. |
+| Share | One package or the whole plan | WhatsApp for both. The system share sheet covers single packages. |
 
 ## Project Structure
 
 ```text
 hesapli-izin/
 ├── .github/        # CI, Pages deployment, issue forms, screenshots
-├── docs/           # Architecture notes
+├── docs/           # Architecture and design notes
 ├── public/         # PWA manifest, icons, social card
 ├── src/
 │   ├── app/        # Layout, page, global styles
-│   ├── components/ # Year map, calendar, controls, cart
+│   ├── components/ # Result, year planner, options, control panel
 │   ├── data/       # Holiday snapshot, not read by the engine
 │   ├── lib/        # Optimizer, holiday table, exports
 │   ├── store/      # Persisted Zustand store

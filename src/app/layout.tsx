@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Montserrat } from 'next/font/google';
+import { Archivo } from 'next/font/google';
 import { REPO_URL, SITE_URL } from '../lib/site';
 import './globals.css';
 
@@ -7,11 +7,11 @@ const TITLE = 'Hesaplı İzin | Yıllık izin planlayıcı';
 const DESCRIPTION =
   'Resmî tatilleri, bayramları ve hafta sonlarını birleştirerek hangi günlerde yıllık izin almanız gerektiğini hesaplar. Ücretsiz, açık kaynak ve çevrimdışı çalışır.';
 
-// Matches the geometric lettering of the logo banner.
-const display = Montserrat({
+// One family; the width axis separates headings from the dense planner grid.
+const archivo = Archivo({
   subsets: ['latin', 'latin-ext'],
-  weight: ['700'],
-  variable: '--font-display',
+  axes: ['wdth'],
+  variable: '--font-archivo',
   display: 'swap',
 });
 
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
         url: `${SITE_URL}social-card.png`,
         width: 1200,
         height: 630,
-        alt: 'Hesaplı İzin yıl haritası ve örnek izin planı',
+        alt: 'Hesaplı İzin yıl planı ve örnek tatil',
       },
     ],
   },
@@ -47,10 +47,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#09090b',
+  themeColor: '#0F2A33',
   width: 'device-width',
   initialScale: 1,
 };
+
+// Runs before first paint so a stored dark theme does not flash light.
+const themeScript = `try{if(JSON.parse(localStorage.getItem('hesapli-izin-storage')).state.theme==='dark')document.documentElement.classList.add('dark')}catch(e){}`;
 
 const structuredData = {
   '@context': 'https://schema.org',
@@ -71,8 +74,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="tr" className={`dark ${display.variable}`}>
-      <body className="bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 antialiased font-sans">
+    <html lang="tr" className={archivo.variable} suppressHydrationWarning>
+      <body>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}

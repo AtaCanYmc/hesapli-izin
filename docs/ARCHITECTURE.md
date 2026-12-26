@@ -11,7 +11,7 @@ flowchart LR
     H["turkeyHolidays.ts"] --> E["optimizerEngine.ts"]
     S["useLeaveStore.ts"] -->|"budget, year, mode, rules, cart"| E
     E --> P["Ranked packages"]
-    P --> UI["Year map, list, calendar"]
+    P --> UI["Result, year planner, options"]
     P --> X["exportUtils.ts"]
     UI -->|"add to cart"| S
     S <--> L["localStorage"]

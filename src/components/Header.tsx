@@ -1,178 +1,110 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { Download, Wifi, WifiOff, RefreshCw, Sun, Moon, CalendarDays, Share2, Check } from 'lucide-react';
-import { useLeaveStore } from '../store/useLeaveStore';
-import { SUPPORTED_YEARS } from '../lib/turkeyHolidays';
+import { useEffect, useState } from 'react';
+import { Check, Download, Moon, Share2, Sun, WifiOff } from 'lucide-react';
 import logo from '../app/icon1.png';
+import { SUPPORTED_YEARS } from '../lib/turkeyHolidays';
+import { SITE_URL } from '../lib/site';
+import { useLeaveStore } from '../store/useLeaveStore';
+
+interface InstallPromptEvent extends Event {
+  prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
+}
+
+const ICON_BUTTON = 'flex h-11 w-11 items-center justify-center rounded-lg text-ink hover:bg-weekend';
 
 export default function Header() {
-  const { selectedYear, setSelectedYear, resetAll, theme, toggleTheme } = useLeaveStore();
-  const [isOnline, setIsOnline] = useState<boolean>(true);
-  const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
-  const [isInstallable, setIsInstallable] = useState<boolean>(false);
-  const [copiedAppShare, setCopiedAppShare] = useState<boolean>(false);
+  const { selectedYear, setSelectedYear, theme, toggleTheme } = useLeaveStore();
+  const [isOnline, setIsOnline] = useState(true);
+  const [installPrompt, setInstallPrompt] = useState<InstallPromptEvent | null>(null);
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
-    const root = document.documentElement;
-    if (theme === 'dark') {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-    }
+    document.documentElement.classList.toggle('dark', theme === 'dark');
   }, [theme]);
 
   useEffect(() => {
-    setIsOnline(navigator.onLine);
-    const handleOnline = () => setIsOnline(true);
-    const handleOffline = () => setIsOnline(false);
-
-    window.addEventListener('online', handleOnline);
-    window.addEventListener('offline', handleOffline);
-
-    const handleBeforeInstallPrompt = (e: Event) => {
-      e.preventDefault();
-      setDeferredPrompt(e);
-      setIsInstallable(true);
+    const updateOnline = () => setIsOnline(navigator.onLine);
+    const captureInstall = (event: Event) => {
+      event.preventDefault();
+      setInstallPrompt(event as InstallPromptEvent);
     };
-
-    window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
-
+    updateOnline();
+    window.addEventListener('online', updateOnline);
+    window.addEventListener('offline', updateOnline);
+    window.addEventListener('beforeinstallprompt', captureInstall);
     return () => {
-      window.removeEventListener('online', handleOnline);
-      window.removeEventListener('offline', handleOffline);
-      window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+      window.removeEventListener('online', updateOnline);
+      window.removeEventListener('offline', updateOnline);
+      window.removeEventListener('beforeinstallprompt', captureInstall);
     };
   }, []);
 
-  const handleInstallClick = async () => {
-    if (!deferredPrompt) return;
-    deferredPrompt.prompt();
-    const { outcome } = await deferredPrompt.userChoice;
-    if (outcome === 'accepted') {
-      setIsInstallable(false);
-    }
-    setDeferredPrompt(null);
+  const handleInstall = async () => {
+    await installPrompt?.prompt();
+    setInstallPrompt(null);
   };
 
-  const handleShareApp = async () => {
-    const shareData = {
-      title: 'Hesaplı İzin',
-      text: 'Resmî tatiller ve hafta sonlarını birleştirerek maksimum tatil yapın!',
-      url: window.location.href,
-    };
-
+  const handleShare = async () => {
     if (navigator.share) {
-      try {
-        await navigator.share(shareData);
-        return;
-      } catch (e) {
-        // Fallback to copy
-      }
+      // Rejects when the person closes the share sheet, which needs no response.
+      await navigator.share({ title: 'Hesaplı İzin', url: SITE_URL }).catch(() => undefined);
+      return;
     }
-
-    try {
-      await navigator.clipboard.writeText(window.location.href);
-      setCopiedAppShare(true);
-      setTimeout(() => setCopiedAppShare(false), 2000);
-    } catch (e) {}
+    await navigator.clipboard.writeText(SITE_URL);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
   };
 
   return (
-    <header className="sticky top-0 z-50 backdrop-blur-md bg-white/80 dark:bg-zinc-950/80 border-b border-zinc-200 dark:border-zinc-800 transition-colors">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
-        {/* Logo & Title */}
-        <div className="flex items-center space-x-3 shrink-0">
-          <img src={logo.src} alt="" width={32} height={32} className="h-8 w-8 shrink-0 rounded-md" />
-          <div className="flex items-center space-x-2">
-            <p className="font-bold text-sm sm:text-base text-zinc-900 dark:text-zinc-100 tracking-tight">
-              Hesaplı <span className="text-zinc-500 dark:text-zinc-400 font-normal">İzin</span>
-            </p>
-            <span className="px-2 py-0.5 text-[10px] font-mono font-medium bg-zinc-100 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-800 rounded-md hidden xs:inline-block">
-              2026–2050
-            </span>
-          </div>
+    <header className="border-b border-line">
+      <div className="mx-auto flex h-16 max-w-[84rem] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center gap-3">
+          <img src={logo.src} alt="" width={36} height={36} className="h-9 w-9 rounded-lg" />
+          <p className="type-wide font-bold max-[400px]:sr-only">Hesaplı İzin</p>
         </div>
 
-        {/* Action Controls */}
-        <div className="flex items-center space-x-2 shrink-0">
-          {/* Share App Button */}
-          <button
-            onClick={handleShareApp}
-            className="px-2.5 py-1.5 rounded-md bg-zinc-100 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 transition-colors flex items-center gap-1.5 text-xs font-medium"
-            title="Uygulamayı Paylaş"
-            aria-label="Uygulamayı paylaş"
-          >
-            {copiedAppShare ? <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" /> : <Share2 className="w-3.5 h-3.5 text-zinc-500" />}
-            <span className="hidden sm:inline">Paylaş</span>
-          </button>
-
-          {/* Year Switcher Select Box */}
-          <div className="flex items-center space-x-1.5 bg-zinc-100 dark:bg-zinc-900 px-2.5 py-1 rounded-md border border-zinc-200 dark:border-zinc-800">
-            <CalendarDays className="w-3.5 h-3.5 text-zinc-500 shrink-0" />
-            <select
-              aria-label="Yıl"
-              value={selectedYear}
-              onChange={(e) => setSelectedYear(parseInt(e.target.value, 10))}
-              className="bg-transparent text-xs font-medium text-zinc-900 dark:text-zinc-100 cursor-pointer pr-1"
-            >
-              {SUPPORTED_YEARS.map((year) => (
-                <option key={year} value={year} className="bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100">
-                  {year}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          {/* Theme Switcher Button */}
-          <button
-            onClick={toggleTheme}
-            className="p-1.5 rounded-md bg-zinc-100 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 transition-colors"
-            title={theme === 'dark' ? 'Açık Moda Geç' : 'Koyu Moda Geç'}
-          >
-            {theme === 'dark' ? <Sun className="w-3.5 h-3.5 text-amber-400" /> : <Moon className="w-3.5 h-3.5 text-zinc-600" />}
-          </button>
-
-          {/* Offline Badge */}
-          <div
-            className={`hidden xl:flex items-center space-x-1.5 px-2.5 py-1 rounded-md text-xs font-medium border ${
-              isOnline
-                ? 'bg-zinc-100 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 border-zinc-200 dark:border-zinc-800'
-                : 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20'
-            }`}
-            title={isOnline ? 'Cihazınız çevrimiçi. Verileriniz tamamen lokal çalışır.' : 'Çevrimdışısınız (PWA aktif).'}
-          >
-            {isOnline ? (
-              <>
-                <Wifi className="w-3 h-3 text-emerald-500" />
-                <span>Lokal / Offline</span>
-              </>
-            ) : (
-              <>
-                <WifiOff className="w-3 h-3 text-amber-500" />
-                <span>Çevrimdışı Mod</span>
-              </>
-            )}
-          </div>
-
-          {/* Install PWA Button */}
-          {isInstallable && (
-            <button
-              onClick={handleInstallClick}
-              className="flex items-center space-x-1 px-2.5 py-1.5 bg-zinc-900 dark:bg-zinc-100 hover:bg-zinc-800 dark:hover:bg-zinc-200 text-zinc-100 dark:text-zinc-900 font-medium text-xs rounded-md transition-colors shadow-sm"
-            >
-              <Download className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Yükle</span>
+        <div className="flex items-center gap-1">
+          {!isOnline && (
+            <span className="mr-2 flex items-center gap-1.5 text-sm text-muted">
+              <WifiOff className="h-4 w-4" /> Çevrimdışı
+            </span>
+          )}
+          {installPrompt && (
+            <button type="button" onClick={handleInstall} className="btn btn-quiet mr-1">
+              <Download className="h-4 w-4" /> Yükle
             </button>
           )}
-
-          {/* Reset button */}
-          <button
-            onClick={resetAll}
-            className="p-1.5 text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-900 rounded-md transition-colors"
-            title="Ayarları Sıfırla"
+          <select
+            aria-label="Yıl"
+            value={selectedYear}
+            onChange={(e) => setSelectedYear(parseInt(e.target.value, 10))}
+            className="field mr-1 w-auto font-semibold tabular-nums"
           >
-            <RefreshCw className="w-3.5 h-3.5" />
+            {SUPPORTED_YEARS.map((year) => (
+              <option key={year} value={year}>
+                {year}
+              </option>
+            ))}
+          </select>
+          <button
+            type="button"
+            onClick={handleShare}
+            aria-label={copied ? 'Bağlantı kopyalandı' : 'Uygulamayı paylaş'}
+            title={copied ? 'Bağlantı kopyalandı' : 'Uygulamayı paylaş'}
+            className={ICON_BUTTON}
+          >
+            {copied ? <Check className="h-5 w-5" /> : <Share2 className="h-5 w-5" />}
+          </button>
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={theme === 'dark' ? 'Açık temaya geç' : 'Koyu temaya geç'}
+            title={theme === 'dark' ? 'Açık temaya geç' : 'Koyu temaya geç'}
+            className={ICON_BUTTON}
+          >
+            {theme === 'dark' ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
           </button>
         </div>
       </div>

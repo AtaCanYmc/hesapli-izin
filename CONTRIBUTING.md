@@ -45,7 +45,7 @@ Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) before changing the engine, th
 
 - TypeScript: Maintain strict typing. Avoid `any` assertions. Define domain models in `src/types/holiday.ts`.
 - Offline First: All computations must execute in the browser. Do not introduce remote server calls or telemetry.
-- Component Design: Place UI components in `src/components/`. Use Tailwind CSS utility classes with dark mode variants (`dark:`).
+- Component Design: Place UI components in `src/components/`. Use the color tokens and type classes described in [docs/DESIGN.md](docs/DESIGN.md).
 - Turkish Holidays: The engine reads dates from `src/lib/turkeyHolidays.ts`. Check them against the Resmî Gazete or the Diyanet calendar and link the source in the pull request.
 
 ### 5. Local Verification
