@@ -3,7 +3,7 @@
 import { CSSProperties, useState } from 'react';
 import { X } from 'lucide-react';
 import CustomHolidayModal from './CustomHolidayModal';
-import { formatNumber, formatRange } from '../lib/formatDates';
+import { formatDateList, formatNumber, formatRange } from '../lib/formatDates';
 import { sharePlanWhatsApp } from '../lib/exportUtils';
 import { useLeaveStore } from '../store/useLeaveStore';
 import { OptimizationMode } from '../types/holiday';
@@ -92,10 +92,11 @@ export default function ControlPanel() {
           </div>
           <ul className="mt-2 divide-y divide-petrol/20 border-y border-petrol/20">
             {selectedPackages.map((pkg) => (
-              <li key={pkg.id} className="flex items-center justify-between gap-2 py-0.5 text-sm">
+              <li key={pkg.id} className="flex items-center justify-between gap-2 py-1.5 text-sm">
                 <span>
                   <span className="block font-semibold">{formatRange(pkg.startDate, pkg.endDate)}</span>
                   {formatNumber(pkg.leaveDaysRequired)} gün izin, {pkg.totalOffDays} gün tatil
+                  <span className="block">İzin günleri: {formatDateList(pkg.leaveDates)}</span>
                 </span>
                 <button
                   type="button"
