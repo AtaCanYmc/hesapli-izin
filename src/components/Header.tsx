@@ -61,7 +61,7 @@ export default function Header() {
     <header className="border-b border-line">
       <div className="mx-auto flex h-16 max-w-[84rem] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
         <div className="flex items-center gap-3">
-          <img src={logo.src} alt="" width={36} height={36} className="h-9 w-9 rounded-lg" />
+          <img src={logo.src} alt="" width={36} height={36} className="h-9 w-9" />
           <p className="type-wide font-bold max-[400px]:sr-only">Hesaplı İzin</p>
         </div>
 
