@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.2.0](https://github.com/AtaCanYmc/hesapli-izin/compare/v1.1.0...v1.2.0) (2026-12-28)
+
+
+### Features
+
+* **ui:** rebuild the interface around a wall planner design language ([461e948](https://github.com/AtaCanYmc/hesapli-izin/commit/461e948f508c6f14901cf2e6ce16bfc3f788adb5))
+* **ui:** rebuild the interface around a wall planner design language ([a62dd33](https://github.com/AtaCanYmc/hesapli-izin/commit/a62dd339703e9c837017ab3eb5ff979a4f2e0a2b))
+* **ui:** recolor the app icons and favicon to match the new design ([d77d5dc](https://github.com/AtaCanYmc/hesapli-izin/commit/d77d5dc6a889fb136e44f3ee4117d52a3a7a1f86))
+
+
+### Bug Fixes
+
+* **ui:** list leave dates for each break in the plan panel ([c1ab7fd](https://github.com/AtaCanYmc/hesapli-izin/commit/c1ab7fd7fd51a5d8d78ed2543bdf48021430b737))
+
 ## [1.1.0](https://github.com/AtaCanYmc/hesapli-izin/compare/v1.0.0...v1.1.0) (2026-12-24)
 
 
